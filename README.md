@@ -1,22 +1,23 @@
-# SAGA and ATAC dependencies across hematologic malignancies
+# SAGA and ATAC dependencies across hematologic malignancies 
 
-**Rachel Xiang · BIOM 5350 computational biology project**
+**Rachel Xiang · BIOM 5350 final project submission**
 
-This repository analyzes DepMap CRISPR knockout gene effects for 37 SAGA/ATAC-associated genes in 94 hematologic cancer cell lines. The R workflow combines comparisons across malignancies, sensitivity to operational dependency thresholds, and exploratory co-dependency analysis.
+This repository contains DepMap CRISPR knockout gene effects for 37 SAGA/ATAC-associated genes in 94 hematologic cancer cell lines. The R workflow combines cross-malignancy comparisons with exploratory co-dependency analysis.
 
-## Biological background
+## Introduction & rationale 
 
-SAGA and ATAC are transcriptional coactivator complexes with distinct composition and overlapping acetyltransferase machinery. Human SAGA contains structural, acetyltransferase, and deubiquitinase modules. Several proteins in the analysis also participate in other complexes, which matters when interpreting a gene knockout phenotype. [Human SAGA structure](https://www.nature.com/articles/s41594-021-00682-7) · [Human ATAC characterization](https://pmc.ncbi.nlm.nih.gov/articles/PMC2590711/)
+The Spt-Ada-Gcn5 acetyltransferase (SAGA) and ADA-two-A-containing (ATAC) complexes are transcriptional coactivator complexes with distinct subunit compositions but overlapping acetyltransferase machinery. Despite their broad expression across tissue types, functional genomic studies have revealed context-dependent requirements for SAGA components in hematopoiesis and hematologic malignancies. An in vivo CRISPR screen identified the SAGA subunits TADA2B and TAF5L as regulators of hematopoietic lineage commitment (Shankar et al., 2026), and SGF29, a chromatin reader shared between SAGA and ATAC, was identified as a non-oncogenic dependency in acute myeloid leukemia (Barbosa et al., 2024). 
 
-## Scientific question and hypothesis
+Given the evolutionary conservation of SAGA subunits, broad expression across hematopoietic lineages, and emerging evidence of cell type-specific functional requirements, these observations raise the following questions
 
-Do SAGA-associated dependencies differ across hematologic malignancies, and do dependencies on shared SAGA/ATAC subunits track more closely with selected SAGA partners or ATAC partners?
+- Do hematologic malignancies exhibit distinct dependencies on individual SAGA and ATAC subunits?
+- Do dependent shared SAGA/ATAC subunits exhibit stronger functional associations with SAGA-specific or ATAC-specific subunits? 
 
-The working hypothesis was that some SAGA-associated dependencies would be broadly observed and others would vary by malignancy. The partner-set comparisons explored whether shared-subunit dependency profiles aligned with either complex. See the [analysis plan](analysis_plan.md) and [decision log](decision_log.md) for the evolution of the analysis.
+I hypothesized that some subunits may represent broad dependencies across hematologic malignancies, whereas others may exhibit malignancy-specific dependencies reflecting cell-specific subunit expression and distinct transcriptional requirements. See the [analysis plan](analysis_plan.md) and [decision log](decision_log.md) for the evolution of the analysis.
 
 ## Dataset and cohort selection
 
-The workflow uses **DepMap Public 26Q3** model-level CRISPR Chronos gene effects joined to same-release model annotations by ModelID. More negative Chronos scores indicate stronger inferred fitness dependency in the screen. [Chronos method](https://doi.org/10.1186/s13059-021-02540-7)
+The workflow uses **DepMap Public 26Q3** model-level CRISPR Chronos gene effects joined to same-release model annotations by ModelID.  [Chronos method](https://doi.org/10.1186/s13059-021-02540-7)
 
 | Malignancy | Screened cell lines |
 | --- | ---: |
@@ -59,7 +60,7 @@ Formal comparisons require at least 10 nonmissing scores per gene and malignancy
 
 [Download the vector PDF](figures/final/26Q3/final_multipanel.pdf)
 
-**A** shows screened cell lines per malignancy. **B** shows median Chronos scores for the focused 29-gene roster, in the original score units, with saturation applied to colors only. **C** shows individual scores and boxplots for TADA2B, TADA2A, and SUPT7L. Brackets mark the two SUPT7L contrasts that passed the global pairwise FDR correction (FDR = 0.034 for each). **D** compares the distributions of pooled and malignancy-adjusted correlations for within- and between-complex gene pairs. **E** shows malignancy-adjusted correlations between four shared subunits and the selected SAGA and ATAC partners. In the figure, an asterisk marks membership in another documented complex and a plus marks an alternative assignment.
+**A** shows number of screened cell lines per malignancy. **B** shows median Chronos scores for the focused 29-gene roster, in the original score units. **C** shows individual scores and boxplots for TADA2B, TADA2A, and SUPT7L. Brackets mark the two SUPT7L contrasts that passed the global pairwise FDR correction (FDR = 0.034 for each). **D** compares the distributions of pooled and malignancy-adjusted correlations for within- and between-complex gene pairs. **E** shows malignancy-adjusted correlations between four shared subunits and the selected SAGA and ATAC partners. In the figure, an asterisk marks membership in another documented complex and a plus marks an alternative assignment.
 
 ## Repository structure
 
@@ -204,8 +205,16 @@ AI assisted with code development, debugging, visualization, and documentation. 
 
 ## References
 
-- Cancer Dependency Map. [DepMap Public 26Q3 release announcement](https://forum.depmap.org/t/announcing-the-26q3-release/4692).
-- Dempster JM et al. (2021). [Chronos and inference of gene fitness effects from CRISPR screens](https://doi.org/10.1186/s13059-021-02540-7). *Genome Biology* 22, 343.
-- Herbst DA et al. (2021). [Structure of the human SAGA coactivator complex](https://www.nature.com/articles/s41594-021-00682-7). *Nature Structural & Molecular Biology* 28, 989–996.
-- Wang Y-L et al. (2008). [Biochemical characterization of the human ATAC acetylase complex](https://pmc.ncbi.nlm.nih.gov/articles/PMC2590711/). *Journal of Biological Chemistry*.
-- Additional evidence for subunit assignments is listed in the [gene annotation roster](docs/saga_atac_gene_annotations.md).
+1. Herbst DA, et al. Structure of the human SAGA coactivator complex. Nature Structural & Molecular Biology. 2021. https://doi.org/10.1038/s41594-021-00682-7
+
+2. Wang YL, et al. Human ATAC is a GCN5/PCAF-containing acetylase complex with a novel NC2-like histone fold module that interacts with the TATA-binding protein. Journal of Biological Chemistry. 2008. https://pubmed.ncbi.nlm.nih.gov/18838386/
+
+3. Shankar A, et al. In vivo CRISPR screening identifies SAGA complex members as key regulators of hematopoiesis. Nature Communications. 2026;17:1756. https://doi.org/10.1038/s41467-026-68465-6
+
+4. Barbosa K, et al. Transcriptional control of leukemogenesis by the chromatin reader SGF29. Blood. 2024;143(8):697–712. https://doi.org/10.1182/blood.2023021234
+
+5. Broad Institute. Cancer Dependency Map, DepMap Public 26Q3. 2026. https://depmap.org/portal/
+
+6. Dempster JM, et al. Chronos: a cell population dynamics model of CRISPR experiments that improves inference of gene fitness effects. Genome Biology. 2021;22:343. https://doi.org/10.1186/s13059-021-02540-7
+
+** Additional evidence for subunit assignments is listed in the [gene annotation roster](docs/saga_atac_gene_annotations.md).
