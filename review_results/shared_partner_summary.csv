@@ -1,0 +1,33 @@
+"roster","estimate","shared_gene","partner_set","n_pairs","n_estimated","median_correlation","iqr_correlation"
+"Full candidate sets","pooled_spearman","KAT2A","SAGA",9,9,0.251295018603475,0.172582451323917
+"Full candidate sets","pooled_spearman","KAT2A","ATAC",5,5,0.12018206119279,0.0839504388975183
+"Full candidate sets","pooled_spearman","KAT2B","SAGA",9,9,0.14298305819456,0.0946718202506954
+"Full candidate sets","pooled_spearman","KAT2B","ATAC",5,5,0.0537875230285735,0.144435212946574
+"Full candidate sets","pooled_spearman","SGF29","SAGA",9,9,0.340649496080627,0.179359173499982
+"Full candidate sets","pooled_spearman","SGF29","ATAC",5,5,0.128634902286602,0.0862767763609435
+"Full candidate sets","pooled_spearman","TADA3","SAGA",9,9,0.374258570241665,0.178636708449229
+"Full candidate sets","pooled_spearman","TADA3","ATAC",5,5,0.0626738431528375,0.071105010295127
+"Without ATXN7 and MBIP","pooled_spearman","KAT2A","SAGA",8,8,0.289282230972077,0.126153234837265
+"Without ATXN7 and MBIP","pooled_spearman","KAT2A","ATAC",4,4,0.137318932196655,0.0710833363436044
+"Without ATXN7 and MBIP","pooled_spearman","KAT2B","SAGA",8,8,0.141971607123505,0.0752302857349276
+"Without ATXN7 and MBIP","pooled_spearman","KAT2B","ATAC",4,4,-0.0165950222158003,0.183733699382292
+"Without ATXN7 and MBIP","pooled_spearman","SGF29","SAGA",8,8,0.355460029621067,0.134168984575371
+"Without ATXN7 and MBIP","pooled_spearman","SGF29","ATAC",4,4,0.139457428746884,0.0390456236679551
+"Without ATXN7 and MBIP","pooled_spearman","TADA3","SAGA",8,8,0.390911389661525,0.0906332406169853
+"Without ATXN7 and MBIP","pooled_spearman","TADA3","ATAC",4,4,0.0949752555720117,0.075454249900661
+"Full candidate sets","adjusted_rank_correlation","KAT2A","SAGA",9,9,0.368239938333375,0.195107884383808
+"Full candidate sets","adjusted_rank_correlation","KAT2A","ATAC",5,5,0.096554099579735,0.0576196199670223
+"Full candidate sets","adjusted_rank_correlation","KAT2B","SAGA",9,9,0.125906451080207,0.0889165305500986
+"Full candidate sets","adjusted_rank_correlation","KAT2B","ATAC",5,5,0.0546389776097567,0.159675560858363
+"Full candidate sets","adjusted_rank_correlation","SGF29","SAGA",9,9,0.32872992406775,0.196531199496733
+"Full candidate sets","adjusted_rank_correlation","SGF29","ATAC",5,5,0.142771300294949,0.0521883343111779
+"Full candidate sets","adjusted_rank_correlation","TADA3","SAGA",9,9,0.324787701635253,0.116109584356172
+"Full candidate sets","adjusted_rank_correlation","TADA3","ATAC",5,5,0.0944584396039501,0.112739013256937
+"Without ATXN7 and MBIP","adjusted_rank_correlation","KAT2A","SAGA",8,8,0.390536394076462,0.123996384588102
+"Without ATXN7 and MBIP","adjusted_rank_correlation","KAT2A","ATAC",4,4,0.108477571132948,0.0589407135943969
+"Without ATXN7 and MBIP","adjusted_rank_correlation","KAT2B","SAGA",8,8,0.125463788216581,0.0655411210066032
+"Without ATXN7 and MBIP","adjusted_rank_correlation","KAT2B","ATAC",4,4,-0.0225711806213112,0.197323120758451
+"Without ATXN7 and MBIP","adjusted_rank_correlation","SGF29","SAGA",8,8,0.332294471166898,0.151507751792757
+"Without ATXN7 and MBIP","adjusted_rank_correlation","SGF29","ATAC",4,4,0.154570414040763,0.0326097154221353
+"Without ATXN7 and MBIP","adjusted_rank_correlation","TADA3","SAGA",8,8,0.330251590480982,0.0583986851025879
+"Without ATXN7 and MBIP","adjusted_rank_correlation","TADA3","ATAC",4,4,0.132264608407217,0.10489397293991

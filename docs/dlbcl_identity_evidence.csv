@@ -1,0 +1,5 @@
+ModelID,RRID,OncotreeCode,confirmed_disease,source
+ACH-000287,CVCL_1877,ABC,Diffuse large B-cell lymphoma activated B-cell type,https://www.cellosaurus.org/CVCL_1877
+ACH-000398,CVCL_1885,ABC,Diffuse large B-cell lymphoma activated B-cell type,https://www.cellosaurus.org/CVCL_1885
+ACH-001498,CVCL_3302,GCB,Diffuse large B-cell lymphoma germinal center B-cell type,https://www.cellosaurus.org/CVCL_3302
+ACH-001539,CVCL_2979,GCB,Diffuse large B-cell lymphoma germinal center B-cell type,https://www.cellosaurus.org/CVCL_2979

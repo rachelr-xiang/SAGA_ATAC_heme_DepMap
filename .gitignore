@@ -1,0 +1,54 @@
+# Local data and generated outputs
+/data/raw/*
+!/data/raw/.gitkeep
+/data/processed/*
+!/data/processed/.gitkeep
+/figures/*
+!/figures/.gitkeep
+!/figures/final/
+/figures/final/*
+!/figures/final/26Q3/
+/figures/final/26Q3/*
+!/figures/final/26Q3/final_multipanel.pdf
+!/figures/final/26Q3/final_multipanel.png
+/tables/*
+!/tables/.gitkeep
+
+# Local R and OS files
+.Rhistory
+.RData
+.Ruserdata
+.Rproj.user/
+.DS_Store
+
+# Local session state, scratch work, and default graphics device output
+.Renviron
+.Renviron.*
+.Rprofile
+.Rtmp*
+Rplots.pdf
+Rplot*.png
+*.tmp
+*.swp
+*.log
+~$*
+/work/
+/scratch/
+/tmp/
+
+# Local credentials and private or course-supplied material
+.env
+.env.*
+*.pem
+*.key
+/private/
+/BIOM5350_2026_Final_Project_Specifications.docx
+/BIOM5350_Final_Project_Disclosure.docx
+
+# Submission-ready results are the only generated tables published in Git
+/review_results/*
+!/review_results/omnibus_kruskal_wallis.csv
+!/review_results/pairwise_wilcoxon.csv
+!/review_results/broad_dependency_summary.csv
+!/review_results/within_between_summary.csv
+!/review_results/shared_partner_summary.csv

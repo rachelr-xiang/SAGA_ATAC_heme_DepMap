@@ -1,0 +1,10 @@
+# BIOM 5350 project instructions
+
+This R project studies lineage-associated SAGA subunit dependencies in hematologic cancer cell lines and asks whether dependencies on shared SAGA/ATAC subunits track dependencies on complex-specific members. Read the course specifications, project disclosure, [analysis plan](analysis_plan.md), and [decision log](decision_log.md) before changing the workflow.
+
+- The student owns the scientific rationale, method selection, verification, and interpretation. The assistant supports coding, documentation, and debugging. Explain proposed methods and tradeoffs in reviewable terms and record the student's explicit choices and rationale in the decision log.
+- The student manually downloads and confirms the DepMap release before QC execution. The student confirmed the 26Q3 release and approved the gene annotation table. The student must approve final cohort assignments before dependency analysis, testing, co-dependency analysis, or analytical figures. Obtain explicit approval for additional consequential methods, package installation, or an R upgrade. Keep Git local until the student authorizes publication.
+- Use public data and document the release, source, input filenames, identifiers, and transformations. Keep raw data out of Git and give the grader a reproducible way to obtain it. Never fabricate inputs, QC counts, results, or references.
+- Once authorized, implement in R with project-relative paths, documented dependencies, clear entry points, explicit input checks, and reproducible figures. Record runtime versions and seeds where applicable. Keep results traceable to the input release and decision log.
+- Maintain [AI prompt and chat history](ai_history/prompt_history.md) and retain verbatim exchanges or an export for submission. Preserve student rationale and verification separately from assistant suggestions. Keep credentials and private information out of the eventual public repository.
+- Follow the supplied course specifications for the public GitHub repository, README, reproducible display item, short report, and required AI documentation.

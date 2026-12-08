@@ -1,0 +1,13 @@
+"roster","estimate","pair_type","n_pairs","n_estimated","median_correlation","iqr_correlation"
+"Full candidate sets","pooled_spearman","SAGA–ATAC",45,45,0.0256691832532601,0.13209550987971
+"Full candidate sets","pooled_spearman","SAGA–SAGA",36,36,0.367604667124228,0.292475526496406
+"Full candidate sets","pooled_spearman","ATAC–ATAC",10,10,0.25186576599357,0.114330094281689
+"Without ATXN7 and MBIP","pooled_spearman","SAGA–ATAC",32,32,0.0288913773796193,0.149586388758444
+"Without ATXN7 and MBIP","pooled_spearman","SAGA–SAGA",28,28,0.484318896073402,0.351417837662103
+"Without ATXN7 and MBIP","pooled_spearman","ATAC–ATAC",6,6,0.284658454647256,0.0598598417801539
+"Full candidate sets","adjusted_rank_correlation","SAGA–ATAC",45,45,0.103368829440778,0.151131666724509
+"Full candidate sets","adjusted_rank_correlation","SAGA–SAGA",36,36,0.315169419256929,0.284000768049205
+"Full candidate sets","adjusted_rank_correlation","ATAC–ATAC",10,10,0.241767719049754,0.124381046320847
+"Without ATXN7 and MBIP","adjusted_rank_correlation","SAGA–ATAC",32,32,0.115332738169683,0.14485926150471
+"Without ATXN7 and MBIP","adjusted_rank_correlation","SAGA–SAGA",28,28,0.414114364852997,0.360395346357831
+"Without ATXN7 and MBIP","adjusted_rank_correlation","ATAC–ATAC",6,6,0.264841272815297,0.043210526093072
