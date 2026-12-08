@@ -144,48 +144,109 @@ Rscript --vanilla R/run_pipeline.R
 
 The launcher checks the two raw MD5 fingerprints before and after a successful run and stops if a stage fails. Look for “All stages completed,” then open the [final PDF](figures/final/26Q3/final_multipanel.pdf) or [PNG](figures/final/26Q3/final_multipanel.png). After stages 1–7 complete, `Rscript --vanilla R/08_plot_final.R` regenerates just the final display. Reruns can replace generated outputs in the checkout.
 
+
 ### CoCalc with R 4.5.2
 
-For the source-only test archive, upload it to the course project and run `unzip biom535-cocalc-test.zip`, then `cd biom535-cocalc-test` from its parent directory. Use step 2 onward below. The archive includes the launcher, all stages and helpers, the two curated inputs, and data provenance. Add the raw CSVs separately.
+The complete analysis pipeline was successfully executed in the BIOM 5350 CoCalc environment on December 7, 2026.
 
-1. Open a Terminal in the course project. Replace `<repository-url>` with the public HTTPS URL after publication.
+#### Option 1: Run the existing project in CoCalc
 
-   ```sh
-   git clone "<repository-url>" biom535-saga-atac
-   cd biom535-saga-atac
-   mkdir -p data/raw/DepMap_Public_26Q3
-   ```
+The project repository and raw data are already available in the course's `P00_Final_Project_Data` directory.
 
-   CoCalc needs project internet access for cloning. If the course project blocks GitHub, upload a repository ZIP from your computer, extract it in CoCalc, and enter the extracted project root. [CoCalc Git guide](https://doc.cocalc.com/howto/git.html) · [Upload guide](https://doc.cocalc.com/howto/upload.html)
+The directory structure is:
 
-2. Verify that **Rscript** in the Terminal resolves to **R 4.5.2**, even if the notebook already uses that version. Check that the packages load and that the R build has Cairo support.
+```text
+P00_Final_Project_Data/
+├── CRISPRGeneEffect.csv
+├── Model.csv
+└── SAGA_ATAC_project/
+    ├── R/
+    ├── data/
+    ├── figures/
+    ├── tables/
+    └── README.md
+```
 
-   ```sh
-   command -v Rscript
-   Rscript --version
-   Rscript --vanilla -e 'stopifnot(getRversion() == "4.5.2", capabilities("cairo")); for (p in c("data.table", "ggplot2", "scales")) { if (!requireNamespace(p, quietly = TRUE)) stop("Missing or unloadable package: ", p); cat(p, as.character(packageVersion(p)), "\n") }'
-   ```
+Open a Terminal in CoCalc and execute:
 
-   If the Terminal selects a different R version, use the course-provided path or environment for R 4.5.2. If a package is missing, ask the course staff to enable it in the course environment before running. The three reported CoCalc package versions differ from the macOS baseline, so the launcher will emit version warnings. On ggplot2 4.0.3, some legacy line-width or guide arguments may also emit deprecation warnings while retaining their compatibility behavior. Keep the console output and session logs with the run record.
+```bash
+cd ~/P00_Final_Project_Data/SAGA_ATAC_project
+Rscript --vanilla R/run_pipeline.R
+```
 
-3. In the CoCalc Files view, open the cloned project's `data/raw/DepMap_Public_26Q3/` folder and upload the two original CSVs there. If you already uploaded them elsewhere, locate them from Terminal, then copy the two exact files into that folder. Choose the 26Q3 versions if the search returns multiple copies.
+The raw data files are already linked to the appropriate input directory within the project. No additional downloads or file transfers are necessary.
 
-   ```sh
-   find "$HOME" -type f \( -name 'CRISPRGeneEffect.csv' -o -name 'Model.csv' \) -print
-   ls -lh data/raw/DepMap_Public_26Q3/{CRISPRGeneEffect,Model}.csv
-   md5sum data/raw/DepMap_Public_26Q3/{CRISPRGeneEffect,Model}.csv
-   ```
+#### Option 2: Reproduce the analysis from a fresh GitHub clone
 
-   Compare the fingerprints with [input provenance](docs/depmap_inputs.md). The launcher also checks them automatically.
+If starting from a fresh checkout, run:
 
-4. From the cloned project root, run the master command and confirm it finishes with “All stages completed.”
+```bash
+cd ~/P00_Final_Project_Data
 
-   ```sh
-   Rscript --vanilla R/run_pipeline.R
-   ls -lh figures/final/26Q3/final_multipanel.{pdf,png}
-   ```
+git clone https://github.com/rachelr-xiang/SAGA_ATAC_heme_DepMap.git SAGA_ATAC_fresh
 
-   Compare the numerical outputs with a separate macOS baseline as described in the [reproducibility record](docs/reproducibility_verification.md#cocalc-comparison-targets). A successful run establishes execution. Cross-platform numerical agreement is a separate check.
+cd SAGA_ATAC_fresh
+
+mkdir -p data/raw/DepMap_Public_26Q3
+
+ln -s ~/P00_Final_Project_Data/CRISPRGeneEffect.csv \
+  data/raw/DepMap_Public_26Q3/CRISPRGeneEffect.csv
+
+ln -s ~/P00_Final_Project_Data/Model.csv \
+  data/raw/DepMap_Public_26Q3/Model.csv
+```
+
+Verify the raw data checksums:
+
+```bash
+md5sum data/raw/DepMap_Public_26Q3/*.csv
+```
+
+Expected checksums:
+
+| File | MD5 |
+| --- | --- |
+| CRISPRGeneEffect.csv | `a0a87b48137996f620437604b8c2eb79` |
+| Model.csv | `a7423dbf345fcf5a822ab5fc7e854e5c` |
+
+From the cloned project root, execute:
+
+```bash
+Rscript --vanilla R/run_pipeline.R
+```
+
+#### Verified CoCalc environment
+
+| Software | Version |
+| --- | --- |
+| Operating system | Ubuntu 26.04 LTS (x86_64) |
+| R | 4.5.2 |
+| data.table | 1.18.6.1 |
+| ggplot2 | 4.0.3 |
+| scales | 1.4.0 |
+
+All required R packages were already installed in the course environment.
+
+#### Expected outputs
+
+Successful execution ends with:
+
+```text
+All stages completed. Raw checksums verified. See figures/final/26Q3/.
+```
+
+The final multipanel figure is regenerated at:
+
+```text
+figures/final/26Q3/final_multipanel.pdf
+figures/final/26Q3/final_multipanel.png
+```
+
+All nine analysis stages completed successfully during independent testing in CoCalc, both raw input checksums were verified, and the regenerated final figure was visually inspected.
+
+Differences in package versions, deprecated ggplot2 plotting arguments, and minor PDF character substitutions produced nonfatal warnings.
+
+Successful cross-platform execution and visual figure reproduction were verified. A comprehensive numerical comparison of all macOS and CoCalc output tables was not performed.
 
 ## Reproducibility verification
 
