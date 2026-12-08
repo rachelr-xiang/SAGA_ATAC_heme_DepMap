@@ -8,7 +8,7 @@ This repository contains DepMap CRISPR knockout gene effects for 37 SAGA/ATAC-as
 
 The Spt-Ada-Gcn5 acetyltransferase (SAGA) and ADA-two-A-containing (ATAC) complexes are transcriptional coactivator complexes with distinct subunit compositions but overlapping acetyltransferase machinery. Despite their broad expression across tissue types, functional genomic studies have revealed context-dependent requirements for SAGA components in hematopoiesis and hematologic malignancies. An in vivo CRISPR screen identified the SAGA subunits TADA2B and TAF5L as regulators of hematopoietic lineage commitment (Shankar et al., 2026), and SGF29, a chromatin reader shared between SAGA and ATAC, was identified as a non-oncogenic dependency in acute myeloid leukemia (Barbosa et al., 2024). 
 
-Given the evolutionary conservation of SAGA subunits, broad expression across hematopoietic lineages, and emerging evidence of cell type-specific functional requirements, these observations raise the following questions
+Given the evolutionary conservation of SAGA subunits, broad expression across hematopoietic lineages, and emerging evidence of cell type-specific functional requirements, these observations raise the following questions:
 
 - Do hematologic malignancies exhibit distinct dependencies on individual SAGA and ATAC subunits?
 - Do dependent shared SAGA/ATAC subunits exhibit stronger functional associations with SAGA-specific or ATAC-specific subunits? 
